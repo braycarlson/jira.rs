@@ -1443,7 +1443,7 @@ where
 
         assert!(failure.is_none(), "seed {seed}: {model:?} failed: {failure:?}");
 
-        values.extend(page.map(Page::into_values).unwrap_or_default());
+        values.extend(page.map_or_default(Page::into_values));
     }
 
     let expected: Vec<Value> = (0..model.item_count).map(|item| json!(item)).collect();

@@ -196,7 +196,7 @@ fn verify_comment(client: &Client<Agent>, key: &str) -> Result<(), Error> {
     });
 
     let reply = client.send(&AddComment { body: &body, issue_id_or_key: key })?;
-    let text = reply.value().get("body").map(adf::text_read).unwrap_or_default();
+    let text = reply.value().get("body").map_or_default(adf::text_read);
 
     assert_eq!(text, "A comment from the live check", "the comment reads back as prose");
 

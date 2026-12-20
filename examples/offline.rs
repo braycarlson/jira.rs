@@ -127,7 +127,7 @@ fn run() -> Result<(), Error> {
     let description = fields.and_then(|found| found.member("description"));
 
     report(issue.member(IssueBean::KEY).unwrap_or("no key"))?;
-    report(&description.map(adf::text_read).unwrap_or_default())?;
+    report(&description.map_or_default(adf::text_read))?;
 
     for walked in client.walk(&SearchProjects) {
         let found = walked?;

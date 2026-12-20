@@ -788,7 +788,7 @@ fn page_source_link<'document>(
     assert!(registry.document.is_object(), "a registry reads a document");
 
     let links = properties.iter().find(|(wire, _node)| LINK_HOLDERS.contains(wire));
-    let inner = links.map(|(_wire, node)| registry.properties_read(node)).unwrap_or_default();
+    let inner = links.map_or_default(|(_wire, node)| registry.properties_read(node));
     let has_inner = inner.iter().any(|(wire, _node)| *wire == "next");
     let outer = properties.iter().find(|(wire, _node)| LINKS_OUTER.contains(wire));
 
